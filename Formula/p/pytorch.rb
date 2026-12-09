@@ -176,6 +176,19 @@ class Pytorch < Formula
     (share/"cmake").install_symlink (torch/"share/cmake").children
   end
 
+  def caveats
+    <<~EOS
+      PyTorch's Python package is installed in a private virtual
+      environment and is not available to Homebrew's base Python.
+
+      To use the bundled installation, run:
+
+        #{opt_libexec}/bin/python -c "import torch; print(torch.__version__)"
+
+      For project-specific Python environments, install PyTorch
+      into the project's virtual environment separately.
+    EOS
+  end
   test do
     # test that C++ libraries are available
     (testpath/"test.cpp").write <<~CPP
