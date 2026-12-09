@@ -189,20 +189,7 @@ class Pytorch < Formula
       into the project's virtual environment separately.
     EOS
   end
-
-  
   test do
-
-
-
-
-
-
-
-
-
-
-  
     # test that C++ libraries are available
     (testpath/"test.cpp").write <<~CPP
       #include <torch/torch.h>
